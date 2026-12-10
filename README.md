@@ -1,13 +1,13 @@
 # Pygame UI Widgets
 
-A small, beginner-friendly UI system built on top of **Pygame**.
-These widgets are designed to be **simple**, **modular**, and easy to reuse across
+A small, beginner-friendly UI system built on top of Pygame.
+These widgets are designed to be simple, modular, and easy to reuse across
 different projects (games, simulations, demos, tools).
 
 This system follows an _immediate-mode_ style:
 
-- Every frame, you **handle events**
-- Then **draw** what should appear on screen
+- Every frame, you handle events
+- Then draw what should appear on screen
 
 ---
 
@@ -33,7 +33,7 @@ class UIWidget:
 
 **Purpose**:
 
-The base class that **all settings widgets inherit from**.
+The base class that all settings widgets inherit from.
 
 It provides:
 
@@ -70,7 +70,7 @@ Button(
 
 **Purpose:**
 
-A **general-purpose clickable button**.
+A general-purpose clickable button.
 
 This button is _not_ a UIWidget because:
 
@@ -112,7 +112,7 @@ Slider(
 
 **Purpose:**
 
-Allows the user to pick a **numeric value** by dragging a handle.
+Allows the user to pick a numeric value by dragging a handle.
 
 **Value:**
 
@@ -146,7 +146,7 @@ ToggleButton(
 
 **Purpose:**
 
-A simple **on/off switch**.
+A simple on/off switch.
 
 **Value:**
 
@@ -210,7 +210,7 @@ menu = SettingsMenu(rect: pygame.Rect, font: pygame.Font)
 
 **Purpose:**
 
-A **container panel** that:
+A container panel that:
 
 - Draws a background
 - Manages widgets
