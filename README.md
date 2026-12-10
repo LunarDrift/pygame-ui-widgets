@@ -14,7 +14,7 @@ This system follows an _immediate-mode_ style:
 ## Overview of Components
 
 - **UIWidget** – Base class for most widgets
-- **Button** – Standalone clickable button (not a UIWidget)
+- **Button** – Standalone clickable button (not a `UIWidget`)
 - **Slider** – Numeric value selector
 - **ToggleButton** – On/off switch
 - **ColorSelector** – Choose a color from presets
