@@ -2,17 +2,26 @@ import pygame
 
 from .base import UIWidget
 
+COLOR_TOGGLED_ON = (0, 180, 0)
+COLOR_TOGGLED_OFF = (180, 0, 0)
+
 
 class ToggleButton(UIWidget):
     """A clickable toggle button (on/off)."""
 
-    def __init__(self, rect, label, value=False, font=None):
+    def __init__(
+        self,
+        rect: pygame.Rect,
+        label: str,
+        value: bool = False,
+        font: pygame.Font | None = None,
+    ) -> None:
         if isinstance(rect, tuple):
             rect = pygame.Rect(rect)
         super().__init__(rect)
         self.label = label
         self._value = value
-        self.font = font
+        self.font = font if font else pygame.font.SysFont("ubuntu", 14)
 
     @property
     def value(self):
@@ -30,7 +39,7 @@ class ToggleButton(UIWidget):
         if not self.visible:
             return
 
-        color = (0, 180, 0) if self.value else (180, 0, 0)
+        color = COLOR_TOGGLED_ON if self.value else COLOR_TOGGLED_OFF
         pygame.draw.rect(screen, color, self.rect)
 
         if self.font:

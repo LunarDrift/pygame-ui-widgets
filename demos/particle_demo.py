@@ -4,7 +4,6 @@ import pygame
 
 from widgets.button import Button
 from widgets.colorselector import ColorSelector
-from widgets.debugwidget import DebugWidgetMixin
 from widgets.settingsmenu import SettingsMenu
 from widgets.slider import Slider
 from widgets.togglebutton import ToggleButton
@@ -16,7 +15,7 @@ FPS = 60
 
 
 class ParticleDemo:
-    def __init__(self):
+    def __init__(self) -> None:
         # Pygame initialization stuff
         self.screen = pygame.display.set_mode((WIDTH, HEIGHT))
         self.clock = pygame.time.Clock()
@@ -29,12 +28,21 @@ class ParticleDemo:
 
         self.menu = SettingsMenu(rect=(120, 10, 220, 200), font=font)
         self.menu.add_widget(
-            "speed", Slider(rect=(140, 50, 160, 14), min_val=1, max_val=20, start_val=5)
+            name="speed",
+            widget=Slider(
+                rect=(140, 50, 160, 14),
+                min_val=1,
+                max_val=20,
+                start_val=5,
+            ),
         )
         self.menu.add_widget(
-            "trails",
-            ToggleButton(
-                rect=(140, 80, 160, 22), label="Toggle Button", value=True, font=font
+            name="toggle",
+            widget=ToggleButton(
+                rect=(140, 80, 160, 22),
+                label="Toggle Button",
+                value=True,
+                font=font,
             ),
         )
         self.menu.add_widget(
@@ -66,7 +74,7 @@ class ParticleDemo:
 
     def update(self):
         speed = int(self.menu.get("speed"))
-        trails = self.menu.get("trails")
+        toggle = self.menu.get("toggle")
         color = self.menu.get("color")
 
         new_particles = []
@@ -78,7 +86,7 @@ class ParticleDemo:
             new_particles.append((x, y))
         self.particles = new_particles
 
-        if not trails:
+        if not toggle:
             self.screen.fill((30, 30, 30))
 
         for x, y in self.particles:
