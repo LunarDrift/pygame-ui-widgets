@@ -2,7 +2,10 @@ import pygame
 
 
 class Button:
-    """Semi-transparent clickable button with optional label."""
+    """Semi-transparent clickable button with optional label.
+
+    rect: pygame.Rect(left, top, width, height)
+    """
 
     def __init__(
         self,
