@@ -24,18 +24,18 @@ class ToggleButton(UIWidget):
         self.font = font if font else pygame.font.SysFont("ubuntu", 14)
 
     @property
-    def value(self):
+    def value(self) -> bool:
         return self._value
 
     @value.setter
-    def value(self, val):
-        self._value = bool(val)
+    def value(self, val: bool) -> None:
+        self._value = val
 
-    def handle_event(self, event):
+    def handle_event(self, event: pygame.Event) -> None:
         if event.type == pygame.MOUSEBUTTONDOWN and self.rect.collidepoint(event.pos):
             self.value = not self.value
 
-    def draw(self, screen):
+    def draw(self, screen: pygame.Surface) -> None:
         if not self.visible:
             return
 

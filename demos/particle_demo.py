@@ -2,15 +2,11 @@ import random
 
 import pygame
 
-from widgets.button import Button
-from widgets.colorselector import ColorSelector
-from widgets.settingsmenu import SettingsMenu
-from widgets.slider import Slider
-from widgets.togglebutton import ToggleButton
+from widgets import Button, ColorSelector, SettingsMenu, Slider, ToggleButton
 
 # Initialize Pygame
 pygame.init()
-WIDTH, HEIGHT = 640, 480
+WIDTH, HEIGHT = 800, 600
 FPS = 60
 
 
@@ -40,7 +36,7 @@ class ParticleDemo:
             name="toggle",
             widget=ToggleButton(
                 rect=(140, 80, 160, 22),
-                label="Toggle Button",
+                label="Play",
                 value=True,
                 font=font,
             ),
@@ -77,17 +73,18 @@ class ParticleDemo:
         toggle = self.menu.get("toggle")
         color = self.menu.get("color")
 
-        new_particles = []
-        for x, y in self.particles:
-            x += random.randint(-speed, speed)
-            y += random.randint(-speed, speed)
-            x = max(0, min(WIDTH, x))
-            y = max(0, min(HEIGHT, y))
-            new_particles.append((x, y))
-        self.particles = new_particles
+        btn = self.menu.widgets["toggle"]
+        btn.label = "play" if toggle else "pause"
 
-        if not toggle:
-            self.screen.fill((30, 30, 30))
+        new_particles = []
+        if toggle:
+            for x, y in self.particles:
+                x += random.randint(-speed, speed)
+                y += random.randint(-speed, speed)
+                x = max(0, min(WIDTH, x))
+                y = max(0, min(HEIGHT, y))
+                new_particles.append((x, y))
+            self.particles = new_particles
 
         for x, y in self.particles:
             pygame.draw.circle(self.screen, color, (x, y), 5)
