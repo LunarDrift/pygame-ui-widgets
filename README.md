@@ -9,12 +9,31 @@ This system follows an _immediate-mode_ style:
 - Every frame, you handle events
 - Then draw what should appear on screen
 
+Basic demo script available in the `demos/` directory. To run it:
+
+```sh
+# Make sure you're in the root directory
+git clone https://github.com/LunarDrift/pygame-ui-widgets
+cd pygame-ui-widgets
+
+# Use uv to create a virtual environment
+# and manage packages
+uv sync
+source .venv/bin/activate
+
+# Run the demo
+python3 -m demos.particle_demo
+
+# Exit out of the virtual environment
+deactivate
+```
+
 ---
 
 ## Overview of Components
 
 - **UIWidget** – Base class for most widgets
-- **Button** – Standalone clickable button (not a `UIWidget`)
+- **Button** – Standalone clickable button (does **not** inherit from `UIWidget`)
 - **Slider** – Numeric value selector
 - **ToggleButton** – On/off switch
 - **ColorSelector** – Choose a color from presets
